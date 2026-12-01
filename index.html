@@ -10,7 +10,7 @@ a{color:inherit}.w{max-width:1180px;margin:auto;padding:0 24px}h1,h2,h3{line-hei
 button{font:inherit;cursor:pointer;border:0}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .demo{background:var(--navy);color:#9fb3d1;font-size:12.5px;text-align:center;padding:6px 12px}
 header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.bar{display:flex;align-items:center;gap:28px;height:72px}.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;text-decoration:none;letter-spacing:.02em}
+.bar{display:flex;align-items:center;gap:28px;height:72px}.lgi{height:46px;width:auto;max-width:240px;object-fit:contain;display:block}.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;text-decoration:none;letter-spacing:.02em}
 .mark{width:30px;height:30px;background:var(--navy);border-radius:7px;position:relative}.mark:after{content:"";position:absolute;left:7px;top:7px;width:16px;height:16px;border:3px solid #fff;border-top-color:var(--blue);border-radius:3px}
 nav{display:flex;gap:26px;flex:1}nav a{text-decoration:none;font-size:14.5px;font-weight:500;color:var(--mut)}nav a:hover{color:var(--ink)}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:10px;font-weight:700;text-decoration:none;background:var(--navy);color:#fff;transition:background .15s}.btn:hover{background:var(--navy2)}
@@ -51,7 +51,7 @@ footer{background:var(--navy);color:#8ea3c4;font-size:14px;padding:40px 0}
 .tbw{overflow-x:auto}.tb{width:100%;border-collapse:collapse;background:#fff;font-size:14px}.tb th,.tb td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}.tb input[type=checkbox]{width:auto}
 </style></head><body>
 <div class="demo" id="demo">Λειτουργία επίδειξης: τα δεδομένα αποθηκεύονται μόνο σε αυτό το πρόγραμμα περιήγησης. Ο πρώτος λογαριασμός που θα δημιουργηθεί γίνεται διαχειριστής.</div>
-<header><div class="w bar"><a class="logo" href="#"><span class="mark"></span>ΜΗΧΑΝΟΔΟΜΗ</a>
+<header><div class="w bar"><a class="logo" id="lg" href="#"><span class="mark"></span>ΜΗΧΑΝΟΔΟΜΗ</a>
 <nav aria-label="Κύριο μενού"><a href="#products">Προϊόντα</a><a href="#solutions">Λύσεις για Επιχειρήσεις</a><a href="#services">Υπηρεσίες</a><a href="#contact">Επικοινωνία</a></nav>
 <a class="btn q s b" href="#contact">Ζητήστε Προσφορά</a><button class="cartb" id="acc">Σύνδεση</button><button class="cartb" id="open" aria-label="Άνοιγμα καλαθιού">Καλάθι<b id="cnt">0</b></button></div></header>
 <main>
@@ -167,7 +167,7 @@ import {getStorage,ref,uploadBytes,getDownloadURL,deleteObject} from 'https://ww
 (()=>{
 const C=window.FIREBASE_CONFIG||{},g=id=>(($('#'+id)||{}).value||'').trim(),dt=t=>new Date(t).toLocaleString('el-GR');
 if(!C.apiKey){$('#demo').textContent='Το Firebase δεν έχει ρυθμιστεί ακόμα (βλ. FIREBASE_CONFIG στο αρχείο). Η σελίδα λειτουργεί μόνο ως βιτρίνα.';$('#acc').onclick=()=>alert('Συμπληρώστε τα στοιχεία Firebase στο αρχείο.');addOrder=async()=>{throw 0};addInq=async()=>{throw 0};return}
-const d={users:[],orders:[],inq:[],prods:[],cats:[],set:{}},DEF_P=PRODS.map(p=>({...p})),DEF_C=CATS.map((c,i)=>({...c,o:i}));
+const LG0=$('#lg').innerHTML,d={users:[],orders:[],inq:[],prods:[],cats:[],set:{}},DEF_P=PRODS.map(p=>({...p})),DEF_C=CATS.map((c,i)=>({...c,o:i}));
 const ST={new:'Νέα',proc:'Σε επεξεργασία',ship:'Απεστάλη',done:'Ολοκληρώθηκε',canc:'Ακυρώθηκε'},PN=Object.fromEntries(CONFIG.PAYMENTS.map(p=>[p.id,p.name]));
 const mo=$('#mo'),md=$('#md'),adm=$('#adm'),show=h=>{md.innerHTML=h;mo.classList.add('on')},hide=()=>mo.classList.remove('on');
 mo.onclick=e=>{if(e.target===mo)hide()};
@@ -187,7 +187,7 @@ const em=x=>({'auth/invalid-credential':'Λάθος email ή κωδικός.','a
 let busy=false,tab='orders',ed=null,pimg=null;const subs=[];
 const rr=()=>{if(adm.hidden)return;const a=document.activeElement;if(a&&adm.contains(a)&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;ra()};
 const apply=()=>{const s=d.set;if(s.seeded){PRODS=d.prods;CATS=d.cats}else{PRODS=DEF_P;CATS=DEF_C}
- if(s.hT)$('#hT').textContent=s.hT;if(s.hP)$('#hP').textContent=s.hP;if(s.fT)$('#fT').textContent=s.fT;CONFIG.SHIPPING[0].fee=s.fee===undefined||s.fee===''?6:+s.fee;
+ if(s.hT)$('#hT').textContent=s.hT;if(s.hP)$('#hP').textContent=s.hP;if(s.fT)$('#fT').textContent=s.fT;$('#lg').innerHTML=s.logo?'<img class="lgi" src="'+esc(s.logo)+'" alt="ΜΗΧΑΝΟΔΟΜΗ">':LG0;CONFIG.SHIPPING[0].fee=s.fee===undefined||s.fee===''?6:+s.fee;
  S.cart=S.cart.filter(i=>prod(i.id)&&prod(i.id).price!=null);if(S.cat!=='all'&&!cat(S.cat))S.cat='all';renderCats();renderGrid();upd()};
 const refresh=()=>{apply();rr()},oe=e=>console.error(e);
 onSnapshot(col('products'),s=>{d.prods=s.docs.map(x=>x.data()).sort((a,b)=>a.id-b.id);refresh()},oe);
@@ -217,6 +217,7 @@ addOrder=async o=>{await addDoc(col('orders'),JSON.parse(JSON.stringify({...o,ui
 addInq=async q=>{await addDoc(col('inquiries'),q)};
 const delImg=async u=>{if(stg&&u&&u.startsWith('https://firebasestorage')){try{await deleteObject(ref(stg,u))}catch(e){}}};
 const rs=f=>new Promise(r=>{const i=new Image,u=URL.createObjectURL(f);i.onload=()=>{const k=Math.min(1,640/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);r(c.toDataURL('image/jpeg',.82))};i.onerror=()=>r(null);i.src=u});
+const rl=f=>new Promise(r=>{const i=new Image,u=URL.createObjectURL(f);i.onload=()=>{const k=Math.min(1,480/i.width,160/i.height),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);r(c.toDataURL('image/png'))};i.onerror=()=>r(null);i.src=u});
 const gate=()=>`<div class="nt">Τα προϊόντα και οι κατηγορίες που φαίνονται τώρα είναι τα αρχικά παραδείγματα και δεν είναι ακόμα στο cloud.</div><p><button class="btn b s" data-seed="1">Μεταφορά των παραδειγμάτων στο cloud</button> <button class="btn o s" data-seed="0">Ξεκίνημα από κενό</button></p>`;
 const T=[['orders','Παραγγελίες'],['prods','Προϊόντα'],['cats','Κατηγορίες'],['cust','Πελάτες'],['inq','Αιτήματα'],['set','Ρυθμίσεις']];
 const V={
@@ -225,7 +226,7 @@ prods:()=>{if(!d.set.seeded)return gate();const p=ed||{},im=pimg===null?p.img:pi
 cats:()=>!d.set.seeded?gate():`<div class="tbw"><table class="tb"><tr><th>Όνομα</th><th>Απαιτεί τιμολόγιο/ΑΦΜ</th><th>ΦΠΑ %</th><th></th></tr>${CATS.map(c=>`<tr><td><input data-cn="${c.id}" value="${esc(c.name)}"></td><td><input type="checkbox" data-ca="${c.id}" ${c.afm?'checked':''}></td><td><input data-cv="${c.id}" type="number" value="${c.vat}"></td><td><button class="btn o s" data-cd="${c.id}">Διαγραφή</button></td></tr>`).join('')}</table></div><form id="cf" class="pfm" style="margin-top:20px"><h3>Νέα κατηγορία</h3>${F('c_n','Όνομα')}<br><button class="btn b s">Προσθήκη</button></form>`,
 cust:()=>`<p><b>${d.users.length}</b> λογαριασμοί · <b>${d.users.filter(u=>u.offers).length}</b> δέχονται προσφορές. <button class="btn b s" data-csv>Λήψη CSV (λήψη προσφορών)</button></p><div class="tbw"><table class="tb"><tr><th>Όνομα</th><th>Email</th><th>Τηλέφωνο</th><th>Επωνυμία / ΑΦΜ</th><th>Προσφορές</th><th>Εγγραφή</th></tr>${d.users.map(u=>`<tr><td>${esc(u.name)}</td><td>${esc(u.email)}</td><td>${esc(u.phone)}</td><td>${esc(u.biz.name)} ${esc(u.biz.afm)}</td><td>${u.offers?'Ναι':'Όχι'}</td><td>${dt(u.at)}</td></tr>`).join('')}</table></div>`,
 inq:()=>d.inq.map((q,i)=>`<div class="pfm"><b>${esc(q.name)}</b> · ${esc(q.phone)} · ${dt(q.at)}<p>${esc(q.msg)}</p><button class="btn o s" data-diq="${i}">Διαγραφή</button></div>`).join('')||'<p>Δεν υπάρχουν αιτήματα προσφοράς.</p>',
-set:()=>`<form id="sf" class="pfm"><h3>Ρυθμίσεις ιστοσελίδας</h3>${F('s_t','Τίτλος αρχικής',$('#hT').textContent)}<label for="s_p">Κείμενο αρχικής</label><textarea id="s_p" rows="3">${esc($('#hP').textContent)}</textarea><label for="s_f">Κείμενο footer (στοιχεία επικοινωνίας, νομικά)</label><textarea id="s_f" rows="3">${esc($('#fT').textContent)}</textarea>${F('s_fee','Μεταφορικά € (παράδοση στη διεύθυνση)',CONFIG.SHIPPING[0].fee,'number','step="0.01" min="0"')}<br><button class="btn b s">Αποθήκευση</button></form>`};
+set:()=>`<form id="sf" class="pfm"><h3>Ρυθμίσεις ιστοσελίδας</h3>${F('s_t','Τίτλος αρχικής',$('#hT').textContent)}<label for="s_p">Κείμενο αρχικής</label><textarea id="s_p" rows="3">${esc($('#hP').textContent)}</textarea><label for="s_f">Κείμενο footer (στοιχεία επικοινωνίας, νομικά)</label><textarea id="s_f" rows="3">${esc($('#fT').textContent)}</textarea>${F('s_fee','Μεταφορικά € (παράδοση στη διεύθυνση)',CONFIG.SHIPPING[0].fee,'number','step="0.01" min="0"')}<br><button class="btn b s">Αποθήκευση</button></form><div class="pfm"><h3>Λογότυπο (πάνω αριστερά)</h3><div class="pv" id="s_lv">${d.set.logo?`<img src="${esc(d.set.logo)}" alt="">`:'<small>Δεν έχει οριστεί λογότυπο.</small>'}</div><input id="s_lf" type="file" accept="image/*"> <button type="button" class="btn o s" data-lr>Αφαίρεση λογοτύπου</button></div>`};
 
 const ra=()=>{const op=[...adm.querySelectorAll('details[open]')].map(x=>x.dataset.no),sc=adm.scrollTop;adm.innerHTML=`<div class="ah"><b>Διαχείριση ΜΗΧΑΝΟΔΟΜΗ</b><button data-ax>Έξοδος</button></div><div class="at">${T.map(t=>`<button data-t="${t[0]}" aria-pressed="${tab===t[0]}">${t[1]}${t[0]==='orders'?' ('+d.orders.filter(o=>o.status==='new').length+' νέες)':''}</button>`).join('')}</div><div class="ab">${V[tab]()}</div>`;op.forEach(n=>{const x=adm.querySelector('details[data-no="'+n+'"]');if(x)x.open=true});adm.scrollTop=sc};
 const openAdm=()=>{if(!ME||ME.role!=='admin')return;hide();adm.hidden=false;document.body.style.overflow='hidden';ra()};
@@ -240,10 +241,12 @@ adm.onclick=e=>{const x=e.target.closest('button'),t=x&&x.dataset;if(!t)return;
  else if(t.cd){if(PRODS.some(p=>p.cat===t.cd))alert('Η κατηγορία χρησιμοποιείται από προϊόντα.');else if(confirm('Διαγραφή κατηγορίας;'))run(()=>deleteDoc(doc(db,'categories',t.cd)))}
  else if(t.diq){run(()=>deleteDoc(doc(db,'inquiries',d.inq[+t.diq]._id)))}
  else if(t.seed!==undefined){run(async()=>{const b=writeBatch(db);if(t.seed==='1'){DEF_P.forEach(p=>b.set(doc(db,'products',String(p.id)),p));DEF_C.forEach(c=>b.set(doc(db,'categories',c.id),c))}b.set(doc(db,'settings','site'),{seeded:true},{merge:true});await b.commit()})}
+ else if('lr' in t)run(()=>setDoc(doc(db,'settings','site'),{logo:''},{merge:true}))
  else if('csv' in t){const r=[['Ονοματεπώνυμο','Email','Τηλέφωνο'],...d.users.filter(u=>u.offers).map(u=>[u.name,u.email,u.phone])].map(a=>a.map(s=>'"'+String(s).replace(/"/g,'""')+'"').join(';')).join('\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+r],{type:'text/csv'}));a.download='prosfores.csv';a.click()}};
 adm.onchange=e=>{const el=e.target,t=el.dataset;
  if(t.st)run(async()=>{await updateDoc(doc(db,'orders',d.orders.find(o=>o.no===t.st)._id),{status:el.value});const s=el.closest('details').querySelector('.st');s.textContent=ST[el.value];s.className='st s-'+el.value});
  else if(t.cn||t.ca||t.cv){const id=t.cn||t.ca||t.cv,p=t.cn?{name:el.value.trim()}:t.ca?{afm:el.checked}:{vat:+el.value||24};if(t.cn&&!p.name)return;run(()=>updateDoc(doc(db,'categories',id),p))}
+ else if(el.id==='s_lf'&&el.files[0])run(async()=>{const l=await rl(el.files[0]);if(!l)return alert('Μη έγκυρο αρχείο εικόνας.');await setDoc(doc(db,'settings','site'),{logo:l},{merge:true})})
  else if(el.id==='p_f'&&el.files[0])run(async()=>{pimg=await rs(el.files[0]);$('#p_v').innerHTML=pimg?`<img src="${pimg}" alt="">`:''})};
 adm.onsubmit=e=>{e.preventDefault();const id=e.target.id;
  if(id==='pf')run(async()=>{const n=g('p_n'),er=$('#p_err');if(!n){er.textContent='Συμπληρώστε όνομα προϊόντος.';return}er.textContent='Αποθήκευση…';const pv=g('p_p'),pid=ed?ed.id:Date.now(),o={id:pid,name:n,model:g('p_m'),cat:g('p_c'),price:pv===''?null:Math.max(0,+pv),short:g('p_s'),d:g('p_d'),isNew:$('#p_new').checked?1:0},old=ed&&ed.img;let im=pimg===null?old:pimg;
