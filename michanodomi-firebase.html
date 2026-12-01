@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ΜΗΧΑΝΟΔΟΜΗ | Ταμειακές μηχανές, POS και λογισμικό για επιχειρήσεις</title>
+<meta name="description" content="Ταμειακές μηχανές, POS συστήματα, All-in-One POS, συστήματα παραγγελιοληψίας και εμπορικά προγράμματα για κάθε επιχείρηση.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap">
+<style>
+:root{--navy:#0a1b33;--navy2:#13294b;--blue:#2f6bff;--ink:#14233a;--mut:#62728a;--line:#e3e8f0;--bg:#fff;--soft:#f4f6fa;--err:#c0262d}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:16px/1.65 Manrope,system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:inherit}.w{max-width:1180px;margin:auto;padding:0 24px}h1,h2,h3{line-height:1.12;letter-spacing:-.02em;margin:0}
+button{font:inherit;cursor:pointer;border:0}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.demo{background:var(--navy);color:#9fb3d1;font-size:12.5px;text-align:center;padding:6px 12px}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:28px;height:72px}.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;text-decoration:none;letter-spacing:.02em}
+.mark{width:30px;height:30px;background:var(--navy);border-radius:7px;position:relative}.mark:after{content:"";position:absolute;left:7px;top:7px;width:16px;height:16px;border:3px solid #fff;border-top-color:var(--blue);border-radius:3px}
+nav{display:flex;gap:26px;flex:1}nav a{text-decoration:none;font-size:14.5px;font-weight:500;color:var(--mut)}nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:10px;font-weight:700;text-decoration:none;background:var(--navy);color:#fff;transition:background .15s}.btn:hover{background:var(--navy2)}
+.btn.b{background:var(--blue)}.btn.b:hover{background:#1f57e0}.btn.o{background:transparent;color:inherit;border:1.5px solid currentColor}.btn.s{padding:9px 16px;font-size:14px}
+.cartb{position:relative;background:var(--soft);color:var(--ink);padding:10px 16px;border-radius:10px;font-weight:700;font-size:14px}.cartb b{background:var(--blue);color:#fff;border-radius:99px;padding:1px 8px;margin-left:6px;font-size:12px}
+.hero{background:var(--navy);color:#fff;overflow:hidden;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:44px 44px}
+.hg{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding:84px 24px}.hero h1{font-size:clamp(34px,5vw,58px);font-weight:800}.hero p{font-size:18px;color:#b6c5dd;max-width:34em;margin:22px 0 34px}.hero .btn+.btn{margin-left:12px}
+.sec{padding:84px 0}.sec.g{background:var(--soft)}.sh{display:flex;justify-content:space-between;align-items:end;margin-bottom:36px;gap:20px;flex-wrap:wrap}h2{font-size:clamp(26px,3.4vw,38px);font-weight:800}.sub{color:var(--mut);max-width:34em;margin:10px 0 0}
+.cats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}.cats button{padding:9px 16px;border-radius:99px;background:var(--soft);font-weight:600;font-size:14px;color:var(--ink)}.cats button[aria-pressed=true]{background:var(--navy);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .2s,transform .2s}.card:hover{box-shadow:0 14px 36px rgba(10,27,51,.1);transform:translateY(-3px)}
+.img{background:linear-gradient(160deg,#eef2f9,#dde5f2);height:190px;display:grid;place-items:center;position:relative}.img svg{height:140px}.new{position:absolute;top:12px;left:12px;background:var(--blue);color:#fff;font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px}
+.cb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}.cb small{color:var(--mut);font-size:13px}.cb h3{font-size:17px;letter-spacing:-.01em}.cb p{margin:0;color:var(--mut);font-size:14px;flex:1}
+.pr{font-size:22px;font-weight:800;margin-top:8px}.pr small{font-weight:500}.cb .btn{margin-top:10px;justify-content:center}
+.sol{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}.sl{background:var(--navy);color:#fff;border-radius:16px;padding:28px 24px;min-height:230px;display:flex;flex-direction:column;justify-content:flex-end}.sl h3{font-size:20px;margin-bottom:8px}.sl p{margin:0;color:#b6c5dd;font-size:14.5px}.sl:nth-child(2){background:var(--navy2)}.sl:nth-child(3){background:#1b3a66}.sl:nth-child(4){background:var(--blue)}.sl:nth-child(4) p{color:#e1e9ff}
+.srv{columns:2;column-gap:48px;padding:0;list-style:none;margin:0}.srv li{padding:14px 0;border-bottom:1px solid var(--line);font-weight:600;break-inside:avoid}
+.cta{background:var(--navy);color:#fff;border-radius:22px;padding:56px;display:grid;grid-template-columns:1fr 1fr;gap:40px}.cta p{color:#b6c5dd}
+label{display:block;font-weight:600;font-size:13.5px;margin:14px 0 5px}input,select,textarea{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;font:inherit;background:#fff;color:var(--ink)}.cta input,.cta textarea{border-color:transparent}.cta label{color:#dbe5f5}
+footer{background:var(--navy);color:#8ea3c4;font-size:14px;padding:40px 0}
+.ov{position:fixed;inset:0;background:rgba(10,27,51,.5);opacity:0;pointer-events:none;transition:opacity .2s;z-index:30}.ov.on{opacity:1;pointer-events:auto}
+#dr{position:fixed;top:0;right:0;bottom:0;width:min(480px,100%);background:#fff;z-index:31;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column}#dr.on{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border-bottom:1px solid var(--line)}.dh button{background:var(--soft);border-radius:8px;padding:6px 12px;font-weight:700}
+.db{padding:20px 24px;overflow:auto;flex:1}.it{display:grid;grid-template-columns:64px 1fr auto;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}.it .img{height:64px;border-radius:10px}.it .img svg{height:44px}
+.qty{display:inline-flex;align-items:center;gap:10px;margin-top:4px}.qty button{width:28px;height:28px;border-radius:8px;background:var(--soft);font-weight:800}
+.tot{background:var(--soft);border-radius:12px;padding:16px;margin:18px 0;font-size:14.5px}.tot div{display:flex;justify-content:space-between}.tot .t{font-weight:800;font-size:18px;border-top:1px solid var(--line);margin-top:8px;padding-top:8px}
+.doc{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}.doc label{margin:0;border:1.5px solid var(--line);border-radius:10px;padding:12px;display:flex;gap:8px;align-items:center;cursor:pointer}.doc input{width:auto}.doc label:has(input:checked){border-color:var(--blue);background:#f0f5ff}
+.nt{background:#eef3ff;color:#183b8c;border-radius:10px;padding:10px 14px;font-size:13.5px;margin:10px 0}.err{color:var(--err);font-size:13.5px;margin:10px 0}.r2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:900px){nav{display:none}.hg,.cta{grid-template-columns:1fr}.sol{grid-template-columns:1fr 1fr}.srv{columns:1}.cta{padding:32px}.bar{gap:12px}.bar .btn.q{display:none}.bar .logo{flex:1}}
+@media(max-width:520px){.sol,.r2{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.mo{position:fixed;inset:0;background:rgba(10,27,51,.55);z-index:40;display:none;place-items:center;padding:16px;overflow:auto}.mo.on{display:grid}.md{background:#fff;border-radius:16px;padding:24px;width:min(560px,100%);max-height:92vh;overflow:auto}
+.mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.mh button{background:var(--soft);border-radius:8px;padding:6px 12px;font-weight:700}.w100{width:100%;justify-content:center;margin-top:12px}.mut{color:var(--mut);font-size:14px}.h3{font-size:17px;margin:20px 0 4px}
+.ck{display:flex;gap:10px;align-items:flex-start;font-weight:500;margin:14px 0 4px}.ck input{width:auto;margin-top:5px}.mo1{padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}.img img{width:100%;height:100%;object-fit:cover}
+.adm{position:fixed;inset:0;background:var(--soft);z-index:50;overflow:auto}.adm[hidden]{display:none}.ah{background:var(--navy);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:14px 24px;position:sticky;top:0;z-index:2}.ah button{background:#fff;border-radius:8px;padding:8px 14px;font-weight:700}
+.at{display:flex;gap:8px;flex-wrap:wrap;padding:16px 24px 0}.at button{padding:9px 16px;border-radius:99px;background:#fff;font-weight:600}.at button[aria-pressed=true]{background:var(--blue);color:#fff}.ab{padding:20px 24px 60px;max-width:1000px;margin:auto}
+.ac{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:10px}.ac summary{padding:14px 16px;cursor:pointer}.ad{padding:0 16px 16px}.ad p{margin:6px 0}.st{background:var(--soft);border-radius:99px;padding:2px 10px;font-size:12px;font-weight:700}.s-new{background:#ffe9b8}.s-done{background:#c9f0d4}.s-canc{background:#f8d3d5}
+.pfm{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:20px}.pv img{max-height:120px;border-radius:8px;margin:8px 0}.pl{display:grid;grid-template-columns:72px 1fr auto;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px}.pl .img{height:64px;border-radius:8px}.pl .img svg{height:44px}
+.tbw{overflow-x:auto}.tb{width:100%;border-collapse:collapse;background:#fff;font-size:14px}.tb th,.tb td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}.tb input[type=checkbox]{width:auto}
+</style></head><body>
+<div class="demo" id="demo">Λειτουργία επίδειξης: τα δεδομένα αποθηκεύονται μόνο σε αυτό το πρόγραμμα περιήγησης. Ο πρώτος λογαριασμός που θα δημιουργηθεί γίνεται διαχειριστής.</div>
+<header><div class="w bar"><a class="logo" href="#"><span class="mark"></span>ΜΗΧΑΝΟΔΟΜΗ</a>
+<nav aria-label="Κύριο μενού"><a href="#products">Προϊόντα</a><a href="#solutions">Λύσεις για Επιχειρήσεις</a><a href="#services">Υπηρεσίες</a><a href="#contact">Επικοινωνία</a></nav>
+<a class="btn q s b" href="#contact">Ζητήστε Προσφορά</a><button class="cartb" id="acc">Σύνδεση</button><button class="cartb" id="open" aria-label="Άνοιγμα καλαθιού">Καλάθι<b id="cnt">0</b></button></div></header>
+<main>
+<div class="hero"><div class="w hg"><div><h1 id="hT">Η τεχνολογία της επιχείρησής σας ξεκινά εδώ.</h1>
+<p id="hP">Ανακαλύψτε ολοκληρωμένες λύσεις ταμειακών συστημάτων, POS, εμπορικών εφαρμογών και λογισμικού για κάθε επαγγελματική δραστηριότητα.</p>
+<a class="btn b" href="#products">Ανακαλύψτε τα προϊόντα</a><a class="btn o" href="#contact">Επικοινωνήστε μαζί μας</a></div>
+<div id="heroSvg"></div></div></div>
+
+<section class="sec" id="products"><div class="w"><div class="sh"><div><h2>Προϊόντα</h2><p class="sub">Οι τιμές περιλαμβάνουν ΦΠΑ. Για χονδρική τιμολόγηση επικοινωνήστε μαζί μας.</p></div></div>
+<div class="cats" id="cats"></div><div class="grid" id="grid"></div></div></section>
+
+<section class="sec g" id="solutions"><div class="w"><div class="sh"><div><h2>Λύσεις για κάθε επιχείρηση</h2><p class="sub">Ο σωστός εξοπλισμός και λογισμικό ανάλογα με τη δραστηριότητά σας.</p></div></div>
+<div class="sol"><div class="sl"><h3>Λαϊκές Αγορές</h3><p>Φορητές ταμειακές, handheld All-in-One και εκτύπωση αποδείξεων.</p></div><div class="sl"><h3>Καφέ – Εστιατόρια</h3><p>Παραγγελιοληψία, λογισμικό εστίασης, POS και εκτυπωτές κουζίνας.</p></div><div class="sl"><h3>Εμπορικά Καταστήματα</h3><p>Ταμειακές, εμπορικό λογισμικό, ERP, barcode και αποθήκη.</p></div><div class="sl"><h3>Mini Markets</h3><p>Retail POS, barcode, εκτυπωτές αποδείξεων και διαχείριση επιχείρησης.</p></div></div></div></section>
+
+<section class="sec" id="services"><div class="w"><div class="sh"><div><h2>Υπηρεσίες</h2><p class="sub">Από την εγκατάσταση μέχρι την υποστήριξη, ο ίδιος συνεργάτης.</p></div></div>
+<ul class="srv"><li>Εγκατάσταση ταμειακών μηχανών</li><li>Παραμετροποίηση φορολογικού εξοπλισμού</li><li>Ρύθμιση POS</li><li>Εγκατάσταση εμπορικού λογισμικού</li><li>Υλοποίηση ERP</li><li>Λογισμικό εστίασης και παραγγελιοληψία</li><li>Τεχνική υποστήριξη</li><li>Εκπαίδευση προσωπικού</li><li>Αναβάθμιση εξοπλισμού</li></ul></div></section>
+
+<section class="sec g" id="contact"><div class="w"><div class="cta"><div><h2>Χρειάζεστε προσφορά;</h2><p>Πείτε μας τι επιχείρηση έχετε και θα επικοινωνήσουμε μαζί σας.</p></div>
+<form id="inq"><label for="i1">Ονοματεπώνυμο</label><input id="i1" required><label for="i2">Τηλέφωνο</label><input id="i2" required><label for="i3">Μήνυμα</label><textarea id="i3" rows="3"></textarea><p id="im" style="margin:12px 0 0"></p><br><button class="btn b">Αποστολή αιτήματος</button></form></div></div></section>
+</main>
+<footer><div class="w" id="fT">© ΜΗΧΑΝΟΔΟΜΗ · Ολοκληρωμένες τεχνολογικές λύσεις για κάθε επιχείρηση. Τα στοιχεία επικοινωνίας και οι νομικές σελίδες συμπληρώνονται από τον διαχειριστή.</div></footer>
+
+<div class="ov" id="ov"></div>
+<aside id="dr" aria-label="Καλάθι"><div class="dh"><h3>Το καλάθι σας</h3><button id="close">Κλείσιμο</button></div><div class="db" id="db"></div></aside>
+
+<div class="mo" id="mo"><div class="md" id="md"></div></div><div class="adm" id="adm" hidden></div>
+<script>
+window.CONFIG={SUPABASE_URL:"",SUPABASE_ANON_KEY:"",
+SHIPPING:[{id:"home",name:"Παράδοση στη διεύθυνση",fee:6},{id:"pickup",name:"Παραλαβή από το κατάστημα",fee:0}],
+PAYMENTS:[{id:"cod",name:"Αντικαταβολή"},{id:"bank",name:"Τραπεζική κατάθεση"},{id:"online",name:"Online πληρωμή (απαιτεί πάροχο)"}]};
+const $=s=>document.querySelector(s),eur=n=>n.toLocaleString('el-GR',{style:'currency',currency:'EUR'});
+// [id,όνομα,απαιτεί ΑΦΜ]  — ρυθμίζεται από τον διαχειριστή
+let CATS=[["cash","Ταμειακές Μηχανές",1],["fiscal","Φορολογικοί Μηχανισμοί",1],["pos","POS Τερματικά",1],["aio","All-in-One Συστήματα",1],["pda","Φορητά Συστήματα / PDA",1],["order","Συστήματα Παραγγελιοληψίας",1],["soft","Εμπορικά Προγράμματα",1],["erp","ERP Συστήματα",1],["rest","Λογισμικό Εστίασης",1],["print","Εκτυπωτές",0],["periph","Περιφερειακά",0],["acc","Αξεσουάρ",0]].map(c=>({id:c[0],name:c[1],afm:!!c[2],vat:24}));
+// d = σχέδιο εικόνας: pos | hand | box | soft
+let PRODS=[
+{id:1,name:"Φορητή ταμειακή για λαϊκές αγορές",model:"LA-100",cat:"cash",d:"hand",short:"Συμπαγής φορητή ταμειακή με ενσωματωμένο εκτυπωτή.",price:490,isNew:1},
+{id:2,name:"Handheld All-in-One POS",model:"HH-7",cat:"aio",d:"hand",short:"Φορητό σύστημα αφής με εκτυπωτή αποδείξεων.",price:690,isNew:1},
+{id:3,name:"POS Τερματικό καρτών",model:"PT-20",cat:"pos",d:"pos",short:"Τερματικό πληρωμών για κάθε κατάστημα.",price:null},
+{id:4,name:"Σύστημα παραγγελιοληψίας εστίασης",model:"OR-10",cat:"order",d:"pos",short:"Λήψη παραγγελιών από το τραπέζι.",price:890},
+{id:5,name:"Εμπορικό πρόγραμμα διαχείρισης",model:"SW-1",cat:"soft",d:"soft",short:"Τιμολόγηση, αποθήκη και αναφορές.",price:350},
+{id:6,name:"Εκτυπωτής αποδείξεων 80mm",model:"RP-80",cat:"print",d:"box",short:"Θερμικός εκτυπωτής USB/LAN.",price:129},
+{id:7,name:"Σαρωτής barcode",model:"BS-2D",cat:"periph",d:"box",short:"Σαρωτής 1D/2D με USB.",price:59},
+{id:8,name:"Ρολά θερμικού χαρτιού (κούτα)",model:"TP-80",cat:"acc",d:"box",short:"Κούτα ρολών 80mm.",price:38}];
+const dev=(k,c='#13294b')=>({
+pos:`<svg viewBox="0 0 200 150"><rect x="30" y="12" width="140" height="94" rx="10" fill="${c}"/><rect x="38" y="20" width="124" height="78" rx="5" fill="#2f6bff" opacity=".9"/><rect x="48" y="32" width="60" height="8" rx="3" fill="#fff" opacity=".85"/><rect x="48" y="48" width="104" height="6" rx="3" fill="#fff" opacity=".5"/><rect x="48" y="62" width="80" height="6" rx="3" fill="#fff" opacity=".5"/><path d="M92 106h16l8 26H84z" fill="${c}"/><rect x="62" y="130" width="76" height="8" rx="4" fill="${c}"/></svg>`,
+hand:`<svg viewBox="0 0 200 150"><rect x="70" y="4" width="60" height="124" rx="12" fill="${c}"/><rect x="76" y="14" width="48" height="72" rx="5" fill="#2f6bff" opacity=".9"/><rect x="82" y="22" width="28" height="6" rx="3" fill="#fff"/><rect x="82" y="36" width="36" height="4" rx="2" fill="#fff" opacity=".5"/><rect x="82" y="46" width="30" height="4" rx="2" fill="#fff" opacity=".5"/><g fill="#fff" opacity=".25"><rect x="80" y="94" width="12" height="8" rx="2"/><rect x="94" y="94" width="12" height="8" rx="2"/><rect x="108" y="94" width="12" height="8" rx="2"/><rect x="80" y="106" width="12" height="8" rx="2"/><rect x="94" y="106" width="12" height="8" rx="2"/><rect x="108" y="106" width="12" height="8" rx="2"/></g><rect x="72" y="134" width="56" height="8" rx="3" fill="#9db1d1"/></svg>`,
+box:`<svg viewBox="0 0 200 150"><rect x="40" y="50" width="120" height="62" rx="10" fill="${c}"/><rect x="62" y="34" width="76" height="22" rx="4" fill="#fff" stroke="#9db1d1"/><rect x="72" y="42" width="40" height="3" rx="1.5" fill="#9db1d1"/><rect x="56" y="104" width="88" height="6" rx="3" fill="#2f6bff"/><circle cx="144" cy="72" r="4" fill="#2f6bff"/></svg>`,
+soft:`<svg viewBox="0 0 200 150"><rect x="24" y="18" width="152" height="108" rx="10" fill="#fff" stroke="#9db1d1" stroke-width="2"/><rect x="24" y="18" width="152" height="20" rx="10" fill="${c}"/><circle cx="38" cy="28" r="3.5" fill="#2f6bff"/><rect x="38" y="50" width="40" height="64" rx="4" fill="#eef2f9"/><rect x="88" y="50" width="76" height="12" rx="4" fill="#2f6bff" opacity=".85"/><rect x="88" y="70" width="60" height="8" rx="4" fill="#cfd9ea"/><rect x="88" y="86" width="70" height="8" rx="4" fill="#cfd9ea"/><rect x="88" y="102" width="44" height="8" rx="4" fill="#cfd9ea"/></svg>`})[k];
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pic=p=>p.img?`<img src="${esc(p.img)}" alt="${esc(p.name)}">`:dev(p.d);
+let ME=null,fillMe=()=>{},addOrder=()=>{},addInq=()=>{};
+const S={cat:'all',cart:[]};try{S.cart=JSON.parse(localStorage.getItem('mx_cart')||'[]')}catch(e){}
+const save=()=>{try{localStorage.setItem('mx_cart',JSON.stringify(S.cart))}catch(e){}};
+const cat=id=>CATS.find(c=>c.id===id),prod=id=>PRODS.find(p=>p.id===id);
+$('#heroSvg').innerHTML=`<div style="display:flex;gap:18px;align-items:end;justify-content:center"><div style="width:62%;filter:drop-shadow(0 30px 40px rgba(0,0,0,.4))">${dev('pos','#e9eef8')}</div><div style="width:30%;filter:drop-shadow(0 30px 40px rgba(0,0,0,.4))">${dev('hand','#e9eef8')}</div></div>`;
+if(CONFIG.SUPABASE_URL)$('#demo').hidden=true;
+function renderCats(){$('#cats').innerHTML=[{id:'all',name:'Όλα'},...CATS].map(c=>`<button aria-pressed="${S.cat===c.id}" data-c="${c.id}">${c.name}</button>`).join('')}
+$('#cats').onclick=e=>{if(e.target.dataset.c){S.cat=e.target.dataset.c;renderCats();renderGrid()}};
+function renderGrid(){$('#grid').innerHTML=PRODS.filter(p=>S.cat==='all'||p.cat===S.cat).map(p=>`<article class="card"><div class="img">${p.isNew?'<span class="new">Νέο</span>':''}${pic(p)}</div><div class="cb"><small>${esc((cat(p.cat)||{}).name)} · ${esc(p.model)}</small><h3>${esc(p.name)}</h3><p>${esc(p.short)}</p>
+${p.price==null?'<a class="btn s" href="#contact">Ζητήστε προσφορά</a>':`<div class="pr">${eur(p.price)} <small>με ΦΠΑ</small></div><button class="btn s b" data-add="${p.id}">Προσθήκη στο καλάθι</button>`}</div></article>`).join('')||'<p>Δεν βρέθηκαν προϊόντα.</p>'}
+$('#grid').onclick=e=>{const id=+e.target.dataset.add;if(!id)return;const it=S.cart.find(i=>i.id===id);it?it.qty++:S.cart.push({id,qty:1});save();upd();openD()};
+const openD=()=>{$('#dr').classList.add('on');$('#ov').classList.add('on')},closeD=()=>{$('#dr').classList.remove('on');$('#ov').classList.remove('on')};
+$('#open').onclick=openD;$('#close').onclick=closeD;$('#ov').onclick=closeD;document.addEventListener('keydown',e=>{if(e.key==='Escape')closeD()});
+const forced=()=>[...new Set(S.cart.map(i=>cat(prod(i.id).cat)))].filter(c=>c&&c.afm);
+function totals(ship){let gross=0,net=0,vat=0;S.cart.forEach(i=>{const p=prod(i.id),g=p.price*i.qty,r=(cat(p.cat)||{}).vat??24;gross+=g;net+=g/(1+r/100);vat+=g-g/(1+r/100)});return{net,vat,ship,total:gross+ship}}
+function upd(){$('#cnt').textContent=S.cart.reduce((a,i)=>a+i.qty,0);drawCart()}
+function drawCart(keep){
+  if(!S.cart.length){$('#db').innerHTML='<p>Το καλάθι είναι άδειο.</p><a class="btn b" href="#products" onclick="closeD()">Δείτε τα προϊόντα</a>';return}
+  const f=forced(),old=keep||{};
+  $('#db').innerHTML=S.cart.map(i=>{const p=prod(i.id);return `<div class="it"><div class="img">${pic(p)}</div><div><b>${esc(p.name)}</b><div class="qty"><button data-d="${i.id}" aria-label="Μείωση">−</button>${i.qty}<button data-u="${i.id}" aria-label="Αύξηση">+</button></div></div><div style="text-align:right"><b>${eur(p.price*i.qty)}</b><br><button data-r="${i.id}" style="background:none;color:var(--mut);font-size:13px;text-decoration:underline">Αφαίρεση</button></div></div>`}).join('')+
+  `<form id="co" novalidate><div class="tot" id="tt"></div>
+  <h3 style="font-size:17px;margin-top:22px">Παραστατικό</h3>
+  <div class="doc"><label><input type="radio" name="doc" value="receipt" ${f.length?'disabled':'checked'}> Απόδειξη</label><label><input type="radio" name="doc" value="invoice" ${f.length?'checked':''}> Τιμολόγιο</label></div>
+  ${f.length?`<div class="nt">Απαιτείται τιμολόγιο με ΑΦΜ επειδή το καλάθι περιέχει προϊόντα από: ${f.map(c=>c.name).join(', ')}.</div>`:''}
+  <div id="inv" hidden><div class="r2"><div><label for="bname">Επωνυμία *</label><input id="bname"></div><div><label for="afm">ΑΦΜ *</label><input id="afm" inputmode="numeric" maxlength="9"></div></div>
+  <div class="r2"><div><label for="doy">ΔΟΥ *</label><input id="doy"></div><div><label for="act">Δραστηριότητα</label><input id="act"></div></div>
+  <div class="r2"><div><label for="iad">Διεύθυνση έδρας *</label><input id="iad"></div><div><label for="icity">Πόλη / ΤΚ *</label><input id="icity"></div></div></div>
+  <h3 style="font-size:17px;margin-top:22px">Στοιχεία επικοινωνίας</h3>
+  <label for="name">Ονοματεπώνυμο *</label><input id="name"><div class="r2"><div><label for="phone">Τηλέφωνο *</label><input id="phone" type="tel"></div><div><label for="email">Email *</label><input id="email" type="email"></div></div>
+  <div class="r2"><div><label for="ship">Παράδοση</label><select id="ship">${CONFIG.SHIPPING.map(s=>`<option value="${s.id}">${s.name} (${eur(s.fee)})</option>`).join('')}</select></div><div><label for="pay">Πληρωμή</label><select id="pay">${CONFIG.PAYMENTS.map(s=>`<option value="${s.id}">${s.name}</option>`).join('')}</select></div></div>
+  <div id="dadW"><label for="dad">Διεύθυνση παράδοσης *</label><input id="dad"></div>
+  <div class="err" id="errs" role="alert"></div><button class="btn b" style="width:100%;justify-content:center">Υποβολή παραγγελίας</button></form>`;
+  Object.entries(old).forEach(([k,v])=>{const el=$('#'+k);if(el)el.value=v});fillMe();
+  const sync=()=>{const inv=document.querySelector('[name=doc]:checked').value==='invoice';$('#inv').hidden=!inv;const sh=CONFIG.SHIPPING.find(s=>s.id===$('#ship').value);$('#dadW').hidden=sh.id==='pickup';
+    const t=totals(S.cart.length?sh.fee:0);$('#tt').innerHTML=`<div><span>Καθαρή αξία</span><span>${eur(t.net)}</span></div><div><span>ΦΠΑ 24%</span><span>${eur(t.vat)}</span></div><div><span>Μεταφορικά</span><span>${eur(t.ship)}</span></div><div class="t"><span>Σύνολο</span><span>${eur(t.total)}</span></div>`};
+  $('#co').onchange=sync;sync();
+  $('#co').onsubmit=async e=>{e.preventDefault();const v=id=>$('#'+id).value.trim(),inv=document.querySelector('[name=doc]:checked').value==='invoice',err=[];
+    if(!v('name'))err.push('Συμπληρώστε ονοματεπώνυμο.');if(!v('phone'))err.push('Συμπληρώστε τηλέφωνο.');if(!/^\S+@\S+\.\S+$/.test(v('email')))err.push('Συμπληρώστε έγκυρο email.');
+    if($('#ship').value==='home'&&!v('dad'))err.push('Συμπληρώστε διεύθυνση παράδοσης.');
+    if(inv){if(!/^\d{9}$/.test(v('afm')))err.push('Το ΑΦΜ πρέπει να έχει 9 ψηφία.');['bname','doy','iad','icity'].forEach(k=>{if(!v(k))err.push('Συμπληρώστε όλα τα στοιχεία τιμολογίου.')})}
+    $('#errs').innerHTML=[...new Set(err)].join('<br>');if(err.length)return;
+    // Παραγωγή: POST στο backend, που ξαναελέγχει τιμές, ΑΦΜ και κανόνες κατηγοριών.
+    const no='MX-'+Date.now().toString(36).toUpperCase(),t=totals(CONFIG.SHIPPING.find(s=>s.id===$('#ship').value).fee);try{await addOrder({no,at:Date.now(),uid:ME&&ME.id,name:v('name'),phone:v('phone'),email:v('email'),doc:inv?'invoice':'receipt',biz:inv?{name:v('bname'),afm:v('afm'),doy:v('doy'),act:v('act'),addr:v('iad'),city:v('icity')}:null,ship:$('#ship').value,addr:v('dad'),pay:$('#pay').value,items:S.cart.map(i=>({name:prod(i.id).name,price:prod(i.id).price,qty:i.qty})),total:t.total,status:'new'});}catch(x){$('#errs').textContent='Η παραγγελία δεν στάλθηκε. Δοκιμάστε ξανά ή επικοινωνήστε μαζί μας.';return}S.cart=[];save();$('#cnt').textContent=0;
+    $('#db').innerHTML=`<h3>Παραγγελία ${no}</h3><p>Παραστατικό: ${inv?'Τιμολόγιο':'Απόδειξη'}. Σύνολο: ${eur(t.total)}.</p><p class="nt">Η παραγγελία σας καταχωρήθηκε. Θα επικοινωνήσουμε μαζί σας για την επιβεβαίωση.</p>`};
+}
+$('#db').onclick=e=>{const d=e.target.dataset,id=+(d.d||d.u||d.r);if(!id)return;const keep={};document.querySelectorAll('#co input:not([type=radio]),#co select').forEach(el=>keep[el.id]=el.value);
+  const it=S.cart.find(i=>i.id===id);if(d.u)it.qty++;if(d.d)it.qty--;if(d.r)it.qty=0;S.cart=S.cart.filter(i=>i.qty>0);save();$('#cnt').textContent=S.cart.reduce((a,i)=>a+i.qty,0);drawCart(keep)};
+$('#inq').onsubmit=async e=>{e.preventDefault();const f=e.target;try{await addInq({at:Date.now(),name:$('#i1').value.trim(),phone:$('#i2').value.trim(),msg:$('#i3').value.trim()});$('#im').textContent='Ευχαριστούμε! Το αίτημά σας καταχωρήθηκε.';f.reset()}catch(x){$('#im').textContent='Το αίτημα δεν στάλθηκε. Δοκιμάστε ξανά.'}};
+S.cart=S.cart.filter(i=>prod(i.id)&&prod(i.id).price!=null);renderCats();renderGrid();upd();
+</script>
+<script>
+// ΒΗΜΑ 1: Επικολλήστε εδώ τα στοιχεία από Firebase Console → Project settings → Your apps → Web app
+// Import the functions you need from the SDKs you need
+import { initializeApp } from "firebase/app";
+import { getAnalytics } from "firebase/analytics";
+// TODO: Add SDKs for Firebase products that you want to use
+// https://firebase.google.com/docs/web/setup#available-libraries
+
+// Your web app's Firebase configuration
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+  apiKey: "AIzaSyBxETkqbMDMC6yPZYN6nPwbJ4Gp311Amys",
+  authDomain: "site-9a3ef.firebaseapp.com",
+  projectId: "site-9a3ef",
+  storageBucket: "site-9a3ef.firebasestorage.app",
+  messagingSenderId: "984668945485",
+  appId: "1:984668945485:web:19ff5de6d4845b00667004",
+  measurementId: "G-CTN87GWZGE"
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const analytics = getAnalytics(app);
+</script>
+<script type="module">
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+import {getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,sendPasswordResetEmail} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+import {getFirestore,collection,doc,getDoc,setDoc,addDoc,updateDoc,deleteDoc,onSnapshot,query,where,writeBatch} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+import {getStorage,ref,uploadBytes,getDownloadURL,deleteObject} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-storage.js';
+(()=>{
+const C=window.FIREBASE_CONFIG||{},g=id=>(($('#'+id)||{}).value||'').trim(),dt=t=>new Date(t).toLocaleString('el-GR');
+if(!C.apiKey){$('#demo').textContent='Το Firebase δεν έχει ρυθμιστεί ακόμα (βλ. FIREBASE_CONFIG στο αρχείο). Η σελίδα λειτουργεί μόνο ως βιτρίνα.';$('#acc').onclick=()=>alert('Συμπληρώστε τα στοιχεία Firebase στο αρχείο.');addOrder=async()=>{throw 0};addInq=async()=>{throw 0};return}
+const d={users:[],orders:[],inq:[],prods:[],cats:[],set:{}},DEF_P=PRODS.map(p=>({...p})),DEF_C=CATS.map((c,i)=>({...c,o:i}));
+const ST={new:'Νέα',proc:'Σε επεξεργασία',ship:'Απεστάλη',done:'Ολοκληρώθηκε',canc:'Ακυρώθηκε'},PN=Object.fromEntries(CONFIG.PAYMENTS.map(p=>[p.id,p.name]));
+const mo=$('#mo'),md=$('#md'),adm=$('#adm'),show=h=>{md.innerHTML=h;mo.classList.add('on')},hide=()=>mo.classList.remove('on');
+mo.onclick=e=>{if(e.target===mo)hide()};
+const F=(id,l,v,t,x)=>`<div><label for="${id}">${l}</label><input id="${id}" type="${t||'text'}" value="${esc(v==null?'':v)}" ${x||''}></div>`;
+const fields=(u,reg)=>{const b=u.biz||{};return `<div class="r2">${F('f_name','Ονοματεπώνυμο *',u.name)}${F('f_phone','Τηλέφωνο *',u.phone,'tel')}</div>${F('f_email','Email *',u.email,'email',reg?'':'readonly')}${reg?F('f_pass','Κωδικός * (τουλάχιστον 6 χαρακτήρες)','','password'):''}${F('f_addr','Διεύθυνση παράδοσης',u.addr)}<h3 class="h3">Στοιχεία τιμολόγησης (προαιρετικά)</h3><div class="r2">${F('f_bn','Επωνυμία',b.name)}${F('f_afm','ΑΦΜ',b.afm,'text','inputmode="numeric" maxlength="9"')}</div><div class="r2">${F('f_doy','ΔΟΥ',b.doy)}${F('f_act','Δραστηριότητα',b.act)}</div><div class="r2">${F('f_bad','Διεύθυνση έδρας',b.addr)}${F('f_bc','Πόλη / ΤΚ',b.city)}</div><label class="ck"><input type="checkbox" id="f_off" ${u.offers?'checked':''}> Θέλω να λαμβάνω προσφορές και ενημερώσεις από τη ΜΗΧΑΝΟΔΟΜΗ. Μπορώ να το αλλάξω οποιαδήποτε στιγμή.</label>${reg?'<label class="ck"><input type="checkbox" id="f_terms"> Αποδέχομαι τους όρους χρήσης και την πολιτική απορρήτου *</label>':''}<div class="err" id="f_err" role="alert"></div>`};
+const rd=()=>({name:g('f_name'),phone:g('f_phone'),addr:g('f_addr'),offers:$('#f_off').checked,biz:{name:g('f_bn'),afm:g('f_afm'),doy:g('f_doy'),act:g('f_act'),addr:g('f_bad'),city:g('f_bc')}});
+const chk=u=>{const e=[];if(!u.name)e.push('Συμπληρώστε ονοματεπώνυμο.');if(!u.phone)e.push('Συμπληρώστε τηλέφωνο.');if(u.biz.afm&&!/^\d{9}$/.test(u.biz.afm))e.push('Το ΑΦΜ πρέπει να έχει 9 ψηφία.');return e};
+const loginV=m=>show(`<div class="mh"><h3>Σύνδεση</h3><button data-x>Κλείσιμο</button></div><form id="lf">${F('l_e','Email','','email')}${F('l_p','Κωδικός','','password')}<div class="err" id="f_err">${m||''}</div><button class="btn b w100">Σύνδεση</button></form><p class="mut"><a href="#" data-fp>Ξέχασα τον κωδικό</a><br>Δεν έχετε λογαριασμό; <a href="#" data-reg>Δημιουργία λογαριασμού</a></p>`);
+const regV=()=>show(`<div class="mh"><h3>Δημιουργία λογαριασμού</h3><button data-x>Κλείσιμο</button></div><form id="rf">${fields({},1)}<button class="btn b w100">Εγγραφή</button></form><p class="mut">Έχετε ήδη λογαριασμό; <a href="#" data-log>Σύνδεση</a></p>`);
+const acctV=ok=>{const mine=d.orders.filter(o=>o.uid===ME.id);show(`<div class="mh"><h3>Ο λογαριασμός μου</h3><button data-x>Κλείσιμο</button></div>${ME.role==='admin'?'<p><button class="btn b s" data-adm>Άνοιγμα διαχείρισης</button></p>':''}<form id="af">${fields(ME)}${ok?'<div class="nt">Τα στοιχεία αποθηκεύτηκαν.</div>':''}<button class="btn b w100">Αποθήκευση στοιχείων</button></form><h3 class="h3">Οι παραγγελίες μου</h3>${mine.map(o=>`<div class="mo1"><b>${esc(o.no)}</b> · ${dt(o.at)} · ${eur(o.total)} · ${ST[o.status]}</div>`).join('')||'<p class="mut">Δεν υπάρχουν παραγγελίες.</p>'}<p><button class="btn o s" data-out>Αποσύνδεση</button></p>`)};
+const lab=()=>{$('#acc').textContent=ME?(ME.name||'Λογαριασμός').split(' ')[0]:'Σύνδεση'};
+
+$('#demo').hidden=true;
+const app=initializeApp(C),auth=getAuth(app),db=getFirestore(app),stg=window.USE_STORAGE===true?getStorage(app):null,col=n=>collection(db,n);
+const run=async f=>{try{await f()}catch(x){console.error(x);const p=$('#p_err');if(p)p.textContent='';alert('Σφάλμα: '+(x.code||x.message))}};
+const em=x=>({'auth/invalid-credential':'Λάθος email ή κωδικός.','auth/invalid-email':'Μη έγκυρο email.','auth/email-already-in-use':'Υπάρχει ήδη λογαριασμός με αυτό το email.','auth/weak-password':'Ο κωδικός είναι αδύναμος.','auth/too-many-requests':'Πολλές προσπάθειες. Δοκιμάστε αργότερα.','auth/network-request-failed':'Πρόβλημα δικτύου.'}[x.code]||'Σφάλμα: '+(x.code||x.message));
+let busy=false,tab='orders',ed=null,pimg=null;const subs=[];
+const rr=()=>{if(adm.hidden)return;const a=document.activeElement;if(a&&adm.contains(a)&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;ra()};
+const apply=()=>{const s=d.set;if(s.seeded){PRODS=d.prods;CATS=d.cats}else{PRODS=DEF_P;CATS=DEF_C}
+ if(s.hT)$('#hT').textContent=s.hT;if(s.hP)$('#hP').textContent=s.hP;if(s.fT)$('#fT').textContent=s.fT;CONFIG.SHIPPING[0].fee=s.fee===undefined||s.fee===''?6:+s.fee;
+ S.cart=S.cart.filter(i=>prod(i.id)&&prod(i.id).price!=null);if(S.cat!=='all'&&!cat(S.cat))S.cat='all';renderCats();renderGrid();upd()};
+const refresh=()=>{apply();rr()},oe=e=>console.error(e);
+onSnapshot(col('products'),s=>{d.prods=s.docs.map(x=>x.data()).sort((a,b)=>a.id-b.id);refresh()},oe);
+onSnapshot(col('categories'),s=>{d.cats=s.docs.map(x=>x.data()).sort((a,b)=>a.o-b.o);refresh()},oe);
+onSnapshot(doc(db,'settings','site'),s=>{d.set=s.exists()?s.data():{};refresh()},oe);
+const no=()=>({exists:()=>false}),ob=s=>s.docs.map(x=>({...x.data(),_id:x.id})).sort((a,b)=>b.at-a.at);
+const loadMe=async u=>{subs.splice(0).forEach(f=>f());d.orders=[];d.users=[];d.inq=[];
+ if(!u){ME=null;lab();drawCart();return}
+ const [p,a]=await Promise.all([getDoc(doc(db,'users',u.uid)).catch(no),getDoc(doc(db,'admins',u.uid)).catch(no)]);
+ ME={id:u.uid,email:u.email,biz:{},...(p.exists()?p.data():{}),role:a.exists()?'admin':'user'};lab();drawCart();
+ if(ME.role==='admin')subs.push(onSnapshot(col('orders'),s=>{d.orders=ob(s);rr()},oe),onSnapshot(col('users'),s=>{d.users=s.docs.map(x=>({...x.data(),id:x.id}));rr()},oe),onSnapshot(col('inquiries'),s=>{d.inq=ob(s);rr()},oe));
+ else subs.push(onSnapshot(query(col('orders'),where('uid','==',u.uid)),s=>{d.orders=ob(s)},oe))};
+onAuthStateChanged(auth,u=>{if(!busy)loadMe(u)});
+md.onclick=e=>{const t=e.target.dataset;if('x' in t)hide();else if('reg' in t){e.preventDefault();regV()}else if('log' in t){e.preventDefault();loginV()}
+ else if('fp' in t){e.preventDefault();run(async()=>{const m=g('l_e');if(!m){$('#f_err').textContent='Γράψτε πρώτα το email σας.';return}await sendPasswordResetEmail(auth,m);$('#f_err').innerHTML='<span class="nt">Στάλθηκε email επαναφοράς κωδικού.</span>'})}
+ else if('out' in t)run(async()=>{await signOut(auth);hide()});else if('adm' in t)openAdm()};
+md.onsubmit=async e=>{e.preventDefault();const id=e.target.id,er=t=>{$('#f_err').innerHTML=t},btn=e.target.querySelector('button.btn');if(btn)btn.disabled=true;
+ try{
+ if(id==='lf'){busy=true;await signInWithEmailAndPassword(auth,g('l_e'),g('l_p'));await loadMe(auth.currentUser);acctV()}
+ else if(id==='rf'){const u=rd(),m=g('f_email').toLowerCase(),r=chk(u);if(!/^\S+@\S+\.\S+$/.test(m))r.push('Συμπληρώστε έγκυρο email.');if(g('f_pass').length<6)r.push('Ο κωδικός πρέπει να έχει τουλάχιστον 6 χαρακτήρες.');if(!$('#f_terms').checked)r.push('Πρέπει να αποδεχτείτε τους όρους.');if(r.length){er(r.join('<br>'));return}
+  busy=true;const cr=await createUserWithEmailAndPassword(auth,m,g('f_pass'));await setDoc(doc(db,'users',cr.user.uid),{...u,email:m,at:Date.now()});await loadMe(cr.user);acctV()}
+ else if(id==='af'){const u=rd(),r=chk(u);if(r.length){er(r.join('<br>'));return}await setDoc(doc(db,'users',ME.id),{...u,email:ME.email,at:ME.at||Date.now()});Object.assign(ME,u);lab();acctV(1)}
+ }catch(x){er(em(x))}finally{busy=false;if(btn)btn.disabled=false}};
+$('#acc').onclick=()=>ME?acctV():loginV();
+fillMe=()=>{if(!ME)return;const b=ME.biz||{},m={name:ME.name,phone:ME.phone,email:ME.email,dad:ME.addr,bname:b.name,afm:b.afm,doy:b.doy,act:b.act,iad:b.addr,icity:b.city};for(const k in m){const e=$('#'+k);if(e&&!e.value)e.value=m[k]||''}};
+addOrder=async o=>{await addDoc(col('orders'),JSON.parse(JSON.stringify({...o,uid:ME?ME.id:null})))};
+addInq=async q=>{await addDoc(col('inquiries'),q)};
+const delImg=async u=>{if(stg&&u&&u.startsWith('https://firebasestorage')){try{await deleteObject(ref(stg,u))}catch(e){}}};
+const rs=f=>new Promise(r=>{const i=new Image,u=URL.createObjectURL(f);i.onload=()=>{const k=Math.min(1,640/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);r(c.toDataURL('image/jpeg',.82))};i.onerror=()=>r(null);i.src=u});
+const gate=()=>`<div class="nt">Τα προϊόντα και οι κατηγορίες που φαίνονται τώρα είναι τα αρχικά παραδείγματα και δεν είναι ακόμα στο cloud.</div><p><button class="btn b s" data-seed="1">Μεταφορά των παραδειγμάτων στο cloud</button> <button class="btn o s" data-seed="0">Ξεκίνημα από κενό</button></p>`;
+const T=[['orders','Παραγγελίες'],['prods','Προϊόντα'],['cats','Κατηγορίες'],['cust','Πελάτες'],['inq','Αιτήματα'],['set','Ρυθμίσεις']];
+const V={
+orders:()=>d.orders.map(o=>{const b=o.biz;return `<details class="ac" data-no="${o.no}"><summary><b>${esc(o.no)}</b> · ${dt(o.at)} · ${esc(o.name)} · ${eur(o.total)} <span class="st s-${o.status}">${ST[o.status]}</span></summary><div class="ad"><p><b>Επικοινωνία:</b> ${esc(o.name)} · ${esc(o.phone)} · ${esc(o.email)}</p><p><b>Παραστατικό:</b> ${o.doc==='invoice'?'Τιμολόγιο':'Απόδειξη'}</p>${b?`<p><b>Τιμολόγηση:</b> ${esc(b.name)} · ΑΦΜ ${esc(b.afm)} · ΔΟΥ ${esc(b.doy)} · ${esc(b.act)} · ${esc(b.addr)}, ${esc(b.city)}</p>`:''}<p><b>Παράδοση:</b> ${o.ship==='pickup'?'Παραλαβή από το κατάστημα':esc(o.addr)}</p><p><b>Πληρωμή:</b> ${esc(PN[o.pay]||o.pay)}</p><ul>${o.items.map(i=>`<li>${i.qty} × ${esc(i.name)} — ${eur(i.price*i.qty)}</li>`).join('')}</ul><p><b>Σύνολο: ${eur(o.total)}</b></p><label>Κατάσταση</label><select data-st="${o.no}">${Object.entries(ST).map(([k,v])=>`<option value="${k}" ${o.status===k?'selected':''}>${v}</option>`).join('')}</select><p><button class="btn o s" data-dlo="${o.no}">Διαγραφή παραγγελίας</button></p></div></details>`}).join('')||'<p>Δεν υπάρχουν παραγγελίες ακόμα.</p>',
+prods:()=>{if(!d.set.seeded)return gate();const p=ed||{},im=pimg===null?p.img:pimg;return `<form id="pf" class="pfm"><h3>${ed?'Επεξεργασία προϊόντος':'Νέο προϊόν'}</h3><div class="r2">${F('p_n','Όνομα *',p.name)}${F('p_m','Μοντέλο',p.model)}</div><div class="r2"><div><label for="p_c">Κατηγορία</label><select id="p_c">${CATS.map(c=>`<option value="${c.id}" ${p.cat===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</select></div>${F('p_p','Τιμή με ΦΠΑ € (κενό = ζητήστε προσφορά)',p.price,'number','step="0.01" min="0"')}</div><label for="p_s">Περιγραφή</label><textarea id="p_s" rows="3">${esc(p.short||'')}</textarea><div class="r2"><div><label for="p_d">Εικονίδιο (αν δεν υπάρχει φωτογραφία)</label><select id="p_d">${[['pos','POS'],['hand','Φορητό'],['box','Περιφερειακό'],['soft','Λογισμικό']].map(x=>`<option value="${x[0]}" ${p.d===x[0]?'selected':''}>${x[1]}</option>`).join('')}</select></div><div><label for="p_f">Φωτογραφία</label><input id="p_f" type="file" accept="image/*"></div></div><div id="p_v" class="pv">${im?`<img src="${im}" alt="">`:''}</div><button type="button" class="btn o s" data-pr>Αφαίρεση φωτογραφίας</button><label class="ck"><input type="checkbox" id="p_new" ${p.isNew?'checked':''}> Ετικέτα «Νέο»</label><div class="err" id="p_err"></div><button class="btn b s">${ed?'Αποθήκευση αλλαγών':'Προσθήκη προϊόντος'}</button> ${ed?'<button type="button" class="btn o s" data-pc>Ακύρωση</button>':''}</form>`+PRODS.map(x=>`<div class="pl"><div class="img">${pic(x)}</div><div><b>${esc(x.name)}</b><br><small>${esc((cat(x.cat)||{}).name)} · ${x.price==null?'Προσφορά':eur(x.price)}</small></div><div><button class="btn o s" data-pe="${x.id}">Επεξεργασία</button> <button class="btn o s" data-pd="${x.id}">Διαγραφή</button></div></div>`).join('')},
+cats:()=>!d.set.seeded?gate():`<div class="tbw"><table class="tb"><tr><th>Όνομα</th><th>Απαιτεί τιμολόγιο/ΑΦΜ</th><th>ΦΠΑ %</th><th></th></tr>${CATS.map(c=>`<tr><td><input data-cn="${c.id}" value="${esc(c.name)}"></td><td><input type="checkbox" data-ca="${c.id}" ${c.afm?'checked':''}></td><td><input data-cv="${c.id}" type="number" value="${c.vat}"></td><td><button class="btn o s" data-cd="${c.id}">Διαγραφή</button></td></tr>`).join('')}</table></div><form id="cf" class="pfm" style="margin-top:20px"><h3>Νέα κατηγορία</h3>${F('c_n','Όνομα')}<br><button class="btn b s">Προσθήκη</button></form>`,
+cust:()=>`<p><b>${d.users.length}</b> λογαριασμοί · <b>${d.users.filter(u=>u.offers).length}</b> δέχονται προσφορές. <button class="btn b s" data-csv>Λήψη CSV (λήψη προσφορών)</button></p><div class="tbw"><table class="tb"><tr><th>Όνομα</th><th>Email</th><th>Τηλέφωνο</th><th>Επωνυμία / ΑΦΜ</th><th>Προσφορές</th><th>Εγγραφή</th></tr>${d.users.map(u=>`<tr><td>${esc(u.name)}</td><td>${esc(u.email)}</td><td>${esc(u.phone)}</td><td>${esc(u.biz.name)} ${esc(u.biz.afm)}</td><td>${u.offers?'Ναι':'Όχι'}</td><td>${dt(u.at)}</td></tr>`).join('')}</table></div>`,
+inq:()=>d.inq.map((q,i)=>`<div class="pfm"><b>${esc(q.name)}</b> · ${esc(q.phone)} · ${dt(q.at)}<p>${esc(q.msg)}</p><button class="btn o s" data-diq="${i}">Διαγραφή</button></div>`).join('')||'<p>Δεν υπάρχουν αιτήματα προσφοράς.</p>',
+set:()=>`<form id="sf" class="pfm"><h3>Ρυθμίσεις ιστοσελίδας</h3>${F('s_t','Τίτλος αρχικής',$('#hT').textContent)}<label for="s_p">Κείμενο αρχικής</label><textarea id="s_p" rows="3">${esc($('#hP').textContent)}</textarea><label for="s_f">Κείμενο footer (στοιχεία επικοινωνίας, νομικά)</label><textarea id="s_f" rows="3">${esc($('#fT').textContent)}</textarea>${F('s_fee','Μεταφορικά € (παράδοση στη διεύθυνση)',CONFIG.SHIPPING[0].fee,'number','step="0.01" min="0"')}<br><button class="btn b s">Αποθήκευση</button></form>`};
+
+const ra=()=>{const op=[...adm.querySelectorAll('details[open]')].map(x=>x.dataset.no),sc=adm.scrollTop;adm.innerHTML=`<div class="ah"><b>Διαχείριση ΜΗΧΑΝΟΔΟΜΗ</b><button data-ax>Έξοδος</button></div><div class="at">${T.map(t=>`<button data-t="${t[0]}" aria-pressed="${tab===t[0]}">${t[1]}${t[0]==='orders'?' ('+d.orders.filter(o=>o.status==='new').length+' νέες)':''}</button>`).join('')}</div><div class="ab">${V[tab]()}</div>`;op.forEach(n=>{const x=adm.querySelector('details[data-no="'+n+'"]');if(x)x.open=true});adm.scrollTop=sc};
+const openAdm=()=>{if(!ME||ME.role!=='admin')return;hide();adm.hidden=false;document.body.style.overflow='hidden';ra()};
+adm.onclick=e=>{const x=e.target.closest('button'),t=x&&x.dataset;if(!t)return;
+ if('ax' in t){adm.hidden=true;document.body.style.overflow=''}
+ else if(t.t){tab=t.t;ra();adm.scrollTop=0}
+ else if('pc' in t){ed=null;pimg=null;ra()}
+ else if(t.pe){ed=PRODS.find(p=>p.id==t.pe);pimg=null;ra();adm.scrollTop=0}
+ else if(t.pd){if(confirm('Διαγραφή προϊόντος;'))run(async()=>{const p=PRODS.find(p=>p.id==t.pd);await deleteDoc(doc(db,'products',String(t.pd)));if(p)delImg(p.img)})}
+ else if('pr' in t){pimg='';$('#p_v').innerHTML=''}
+ else if(t.dlo){if(confirm('Διαγραφή παραγγελίας;'))run(()=>deleteDoc(doc(db,'orders',d.orders.find(o=>o.no===t.dlo)._id)))}
+ else if(t.cd){if(PRODS.some(p=>p.cat===t.cd))alert('Η κατηγορία χρησιμοποιείται από προϊόντα.');else if(confirm('Διαγραφή κατηγορίας;'))run(()=>deleteDoc(doc(db,'categories',t.cd)))}
+ else if(t.diq){run(()=>deleteDoc(doc(db,'inquiries',d.inq[+t.diq]._id)))}
+ else if(t.seed!==undefined){run(async()=>{const b=writeBatch(db);if(t.seed==='1'){DEF_P.forEach(p=>b.set(doc(db,'products',String(p.id)),p));DEF_C.forEach(c=>b.set(doc(db,'categories',c.id),c))}b.set(doc(db,'settings','site'),{seeded:true},{merge:true});await b.commit()})}
+ else if('csv' in t){const r=[['Ονοματεπώνυμο','Email','Τηλέφωνο'],...d.users.filter(u=>u.offers).map(u=>[u.name,u.email,u.phone])].map(a=>a.map(s=>'"'+String(s).replace(/"/g,'""')+'"').join(';')).join('\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+r],{type:'text/csv'}));a.download='prosfores.csv';a.click()}};
+adm.onchange=e=>{const el=e.target,t=el.dataset;
+ if(t.st)run(async()=>{await updateDoc(doc(db,'orders',d.orders.find(o=>o.no===t.st)._id),{status:el.value});const s=el.closest('details').querySelector('.st');s.textContent=ST[el.value];s.className='st s-'+el.value});
+ else if(t.cn||t.ca||t.cv){const id=t.cn||t.ca||t.cv,p=t.cn?{name:el.value.trim()}:t.ca?{afm:el.checked}:{vat:+el.value||24};if(t.cn&&!p.name)return;run(()=>updateDoc(doc(db,'categories',id),p))}
+ else if(el.id==='p_f'&&el.files[0])run(async()=>{pimg=await rs(el.files[0]);$('#p_v').innerHTML=pimg?`<img src="${pimg}" alt="">`:''})};
+adm.onsubmit=e=>{e.preventDefault();const id=e.target.id;
+ if(id==='pf')run(async()=>{const n=g('p_n'),er=$('#p_err');if(!n){er.textContent='Συμπληρώστε όνομα προϊόντος.';return}er.textContent='Αποθήκευση…';const pv=g('p_p'),pid=ed?ed.id:Date.now(),o={id:pid,name:n,model:g('p_m'),cat:g('p_c'),price:pv===''?null:Math.max(0,+pv),short:g('p_s'),d:g('p_d'),isNew:$('#p_new').checked?1:0},old=ed&&ed.img;let im=pimg===null?old:pimg;
+  if(im&&im.startsWith('data:')&&stg){const r=ref(stg,'products/'+pid+'-'+Date.now()+'.jpg');await uploadBytes(r,await (await fetch(im)).blob(),{contentType:'image/jpeg'});im=await getDownloadURL(r)}
+  if(im)o.img=im;await setDoc(doc(db,'products',String(pid)),o);if(old&&old!==im)delImg(old);ed=null;pimg=null;ra()});
+ if(id==='cf')run(()=>{const n=g('c_n');if(!n)return;const c='c'+Date.now();return setDoc(doc(db,'categories',c),{id:c,name:n,afm:false,vat:24,o:Date.now()})});
+ if(id==='sf')run(()=>setDoc(doc(db,'settings','site'),{hT:g('s_t'),hP:g('s_p'),fT:g('s_f'),fee:g('s_fee')},{merge:true}))};
+lab();
+})();
+</script></body></html>
